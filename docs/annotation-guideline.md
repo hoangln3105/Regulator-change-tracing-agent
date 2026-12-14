@@ -14,14 +14,30 @@ Dùng để gán nhãn golden set của RegChange-Agent. Hai tầng nhãn: **t�
 | ↳ tra TT 50 đã có chỗ đó chưa | | `uv run python scripts/tra_tt50.py "Điều 8" "Khoản 5"` |
 | ↳ kiểm tra giữa chừng | | `uv run python scripts/build_golden.py --check` |
 | ↳ dịch sang JSONL khi xong | | `uv run python scripts/build_golden.py` |
-| Tầng 2 — 80 cặp | Công cụ hỏi–đáp trên terminal | `uv run python scripts/label_pairs.py` |
+| Tầng 2 — 80 cặp, cách A | Điền bảng CSV | `uv run python scripts/pairs_form.py --xuat` |
+| ↳ nhập bảng đã điền | | `uv run python scripts/pairs_form.py --nhap` |
+| Tầng 2 — 80 cặp, cách B | Công cụ hỏi–đáp trên terminal | `uv run python scripts/label_pairs.py` |
 | ↳ gán lại 30 cặp sau ~2 tuần (ngoài phạm vi) | | `uv run python scripts/label_pairs.py --gan-lai 30` |
 | ↳ tính kappa | | `uv run python scripts/agreement.py` |
 | Kiểm tra toàn bộ nhãn | | `uv run pytest tests/test_golden.py tests/test_processes.py -v` |
 
 **Vì sao tầng 1 dùng YAML chứ không gõ thẳng JSONL:** `new_text` là đoạn trích nguyên văn nhiều dòng. Viết tay vào JSON nghĩa là tự escape `\n` và dấu nháy cho từng bản ghi — đúng chỗ dễ sai nhất, mà sai thì Node 5 đang chấm độ chính xác trích dẫn trên một chuẩn sai. YAML có block scalar (`|-`) nên dán thẳng được, và `build_golden.py` đối chiếu từng `new_text` với văn bản nguồn trước khi ghi.
 
-**Vì sao tầng 2 dùng công cụ:** 80 cặp, mỗi cặp phải đọc lại toàn văn một quy trình. Công cụ hiện điều khoản và quy trình cạnh nhau, ghi nhãn ngay sau mỗi câu trả lời (dừng lúc nào cũng được, chạy lại là gán tiếp), và chặn sẵn nhãn `must_change` không chỉ ra được bước cụ thể.
+**Vì sao tầng 2 không gõ tay JSONL:** 80 dòng × 6 trường, và `must_change` phải chỉ ra bước có thật trong đúng quy trình đó. Gõ tay là sai, mà sai ở đây thì mọi con số trong báo cáo đều dựa trên một chuẩn sai.
+
+**Hai cách gán, chọn một:**
+
+| | Cách A — điền bảng | Cách B — hỏi–đáp |
+|---|---|---|
+| Thao tác | Mở `pairs_form.csv` trong Excel, điền cột `muc_do` (1/2/3) | Chạy script, bấm phím cho từng cặp |
+| Nhanh hơn ở | Loạt cặp `none` — kéo thả cả cột một lúc | Cặp phải cân nhắc kỹ |
+| Nội dung điều khoản | Đọc ở `pairs_form_doc.md` sinh kèm | Script tự in ra cạnh quy trình |
+| Lúc bắt lỗi | Khi chạy `--nhap`; sai một dòng là không ghi dòng nào | Ngay lúc trả lời |
+| Lưu | Chạy `--nhap` mới ghi | Ghi ngay sau mỗi câu trả lời |
+
+Cách A nhanh hơn trên tổng thể vì phần lớn trong 80 cặp là `none` theo thiết kế. Với nhãn `none`, để trống cột `ly_do` thì script tự điền — nhãn `none` chỉ có đúng một điều để nói, bắt gõ 60 lần là mời người gán gõ bừa. Nhãn `must_change` và `review` vẫn bắt buộc ghi lý do thật, và `must_change` vẫn bắt buộc chỉ ra bước có thật trong đúng quy trình đó.
+
+Trộn hai cách trong cùng một buổi thì **không an toàn**: cách B ghi thẳng vào `pairs.jsonl`, còn `--nhap` ghi đè cả file. Làm xong cách nào thì theo cách đó đến hết.
 
 ---
 
@@ -120,7 +136,11 @@ Phép thử này tồn tại để lần gán lại sau 2 tuần cho cùng kết
 
 - `change_id`, `process_id`
 - `impact_level`
-- `affected_section`: danh sách `step_id` của các bước bị ảnh hưởng, vd. `["Bước 4"]`. Với `none` phải để rỗng; với `must_change` bắt buộc có ít nhất một bước — schema chặn, đúng theo phép thử ở trên.
+- `affected_section`: danh sách chỗ bị ảnh hưởng, vd. `["Bước 4"]`. Với `none` phải để rỗng; với `must_change` bắt buộc có ít nhất một giá trị — schema chặn, đúng theo phép thử ở trên.
+
+  Giá trị hợp lệ gồm `step_id` của quy trình **và** hai mục văn bản `"Mục đích"`, `"Phạm vi"`. Lý do có hai mục này: khi quy định mới **mở rộng diện áp dụng**, chỗ phải sửa là câu phạm vi của quy trình chứ không bước nào sai cả. Ép một thiếu sót như thế vào một `step_id` gần đúng làm hỏng chính cái chuẩn mà Node 4 bị chấm — hệ thống chỉ đúng chỗ sẽ bị tính là sai. Ca thật đã gặp: `TT77_2025_D8_K1a` × `QT-IT-01`, khoản 1a điểm a buộc đánh giá định kỳ các phiên bản *đang lưu hành*, trong khi phạm vi quy trình chỉ dừng ở *trước khi phát hành*.
+
+  Trong bảng CSV, cột `buoc` ngăn cách bằng `,` hoặc `;` (lý do thường chứa dấu phẩy nên `;` tiện hơn), và tên mục nhận cả khi gõ thiếu dấu: `pham vi` → `Phạm vi`.
 - `reason`: một câu, ghi **căn cứ cụ thể** chứ không ghi chung ("Bước 4 cho phép ghi nhớ mật khẩu, trái khoản 5 Điều 8 mới"), không viết "có liên quan đến bảo mật".
 - `annotated_on`: ngày gán nhãn, định dạng `YYYY-MM-DD` (công cụ tự điền).
 - `round`: `1` cho lần gán đầu, `2` cho lần gán lại. Lẫn hai vòng vào một file là lúc kappa so dữ liệu với chính nó, nên `tests/test_golden.py` chặn sẵn.
@@ -159,7 +179,9 @@ Gán **đủ 10 quy trình** cho mỗi thay đổi đã chọn, kể cả quy tr
 | `data/golden/dev/tt77_changes.yaml` | người gán nhãn | có — đây là bản gốc của tầng 1 |
 | `data/golden/dev/tt77_changes.jsonl` | `build_golden.py` | **không** — là kết quả dịch |
 | `data/golden/dev/selected_changes.txt` | người gán nhãn | có |
-| `data/golden/dev/pairs.jsonl` | `label_pairs.py` | chỉ khi cần sửa một nhãn đã gán |
+| `data/golden/dev/pairs_form.csv` | `pairs_form.py --xuat`, rồi người gán điền | có — đây là bản gốc nếu dùng cách A |
+| `data/golden/dev/pairs_form_doc.md` | `pairs_form.py --xuat` | **không** — là bản tra cứu sinh lại được |
+| `data/golden/dev/pairs.jsonl` | `label_pairs.py` hoặc `pairs_form.py --nhap` | chỉ khi cần sửa một nhãn đã gán |
 | `data/golden/dev/pairs_round2.jsonl` | `label_pairs.py --gan-lai` | **không** |
 
 - Sau mỗi buổi gán nhãn, chạy `uv run pytest tests/test_golden.py tests/test_processes.py -v`. Các test này đọc thẳng file nhãn thật và **bỏ qua** khi file chưa có, nên chạy được ở bất cứ giai đoạn nào. Nhãn không validate được thì chưa tính là xong.

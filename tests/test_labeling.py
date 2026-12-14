@@ -301,3 +301,118 @@ def test_chon_mau_gan_lai_khong_tra_ve_nhan_cu():
 
     goc = {(n.change_id, n.process_id) for n in da_gan}
     assert all((n.change_id, n.process_id) in goc for n in mau)
+
+
+# ── Đường điền bảng: CSV -> PairLabel ──────────────────────────────────────────────────────
+
+
+def test_doc_muc_do_nhan_ca_so_tat_va_ten_day_du():
+    from regchange.labeling import doc_muc_do
+
+    assert doc_muc_do("1") is ImpactLevel.MUST_CHANGE
+    assert doc_muc_do("2") is ImpactLevel.REVIEW
+    assert doc_muc_do("3") is ImpactLevel.NONE
+    assert doc_muc_do(" NONE ") is ImpactLevel.NONE
+    assert doc_muc_do("must_change") is ImpactLevel.MUST_CHANGE
+
+
+def test_doc_muc_do_bao_loi_ro_khi_go_sai():
+    from regchange.labeling import doc_muc_do
+
+    with pytest.raises(ValueError, match="1/2/3"):
+        doc_muc_do("co")
+
+
+def test_doc_buoc_chap_nhan_so_tran_va_danh_sach():
+    from regchange.labeling import doc_buoc
+
+    assert doc_buoc("") == []
+    assert doc_buoc("2") == ["Bước 2"]
+    assert doc_buoc("2,4") == ["Bước 2", "Bước 4"]
+    assert doc_buoc(" 2 ,  4 ") == ["Bước 2", "Bước 4"]
+    assert doc_buoc("Bước 3") == ["Bước 3"]
+
+
+def test_dong_form_nhan_none_tu_dien_ly_do():
+    """Nhãn `none` chỉ có đúng một điều để nói, bắt gõ 60 lần là mời người gán gõ bừa."""
+    from regchange.labeling import LY_DO_MAC_DINH_NONE, dong_form_thanh_pair
+
+    n = dong_form_thanh_pair(
+        {"change_id": "C1", "process_id": "P1", "muc_do": "3", "buoc": "", "ly_do": ""},
+        so_dong=2,
+        ngay=date(2026, 12, 14),
+    )
+    assert n.impact_level is ImpactLevel.NONE
+    assert n.reason == LY_DO_MAC_DINH_NONE
+    assert n.affected_section == []
+
+
+def test_dong_form_must_change_bat_buoc_ghi_ly_do_that():
+    from regchange.labeling import dong_form_thanh_pair
+
+    with pytest.raises(ValueError, match="dòng 5"):
+        dong_form_thanh_pair(
+            {"change_id": "C1", "process_id": "P1", "muc_do": "1", "buoc": "2", "ly_do": ""},
+            so_dong=5,
+            ngay=date(2026, 12, 14),
+        )
+
+
+def test_dong_form_must_change_bat_buoc_chi_ra_buoc():
+    from regchange.labeling import dong_form_thanh_pair
+
+    with pytest.raises(ValueError, match="dòng 7"):
+        dong_form_thanh_pair(
+            {"change_id": "C1", "process_id": "P1", "muc_do": "1", "buoc": "", "ly_do": "vì X"},
+            so_dong=7,
+            ngay=date(2026, 12, 14),
+        )
+
+
+def test_dong_form_bo_qua_dong_chua_dien():
+    """Điền dở rồi nghỉ là chuyện thường; dòng trống phải là 'chưa gán', không phải lỗi."""
+    from regchange.labeling import dong_form_thanh_pair
+
+    n = dong_form_thanh_pair(
+        {"change_id": "C1", "process_id": "P1", "muc_do": "", "buoc": "", "ly_do": ""},
+        so_dong=3,
+        ngay=date(2026, 12, 14),
+    )
+    assert n is None
+
+
+def test_doc_buoc_nhan_ca_muc_van_ban_ngoai_cac_buoc():
+    """Thiếu sót có thể nằm ở câu phạm vi hoặc mục đích, không nằm ở bước nào.
+
+    Ép một thiếu sót như thế vào một `step_id` gần đúng là làm hỏng chuẩn mà Node 4 bị chấm:
+    hệ thống chỉ đúng chỗ sẽ bị tính là sai.
+    """
+    from regchange.labeling import doc_buoc
+
+    assert doc_buoc("Phạm vi") == ["Phạm vi"]
+    assert doc_buoc("pham vi") == ["Phạm vi"]
+    assert doc_buoc("Mục đích") == ["Mục đích"]
+    assert doc_buoc("Phạm vi, 5") == ["Phạm vi", "Bước 5"]
+
+
+def test_doc_buoc_tach_duoc_bang_dau_cham_phay():
+    """Lý do thường chứa dấu phẩy, nên người gán hay dùng `;` để ngăn cách danh sách bước."""
+    from regchange.labeling import doc_buoc
+
+    assert doc_buoc("Phạm vi; Bước 5") == ["Phạm vi", "Bước 5"]
+    assert doc_buoc("2;4") == ["Bước 2", "Bước 4"]
+
+
+def test_muc_hop_le_gom_cac_buoc_va_muc_van_ban():
+    from regchange.labeling import muc_hop_le
+
+    q = InternalProcess(
+        process_id="P1",
+        title="t",
+        departments=["D"],
+        purpose="p",
+        scope="s",
+        steps=[{"step_id": "Bước 1", "text": "x"}],
+        sources=["n"],
+    )
+    assert muc_hop_le(q) == {"Bước 1", "Mục đích", "Phạm vi"}

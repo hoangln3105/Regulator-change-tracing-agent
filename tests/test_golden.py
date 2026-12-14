@@ -13,6 +13,7 @@ import pytest
 
 from regchange.dataio import nap_pairs, nap_processes, nap_units
 from regchange.golden import doc_yaml_changes, doi_chieu_new_text
+from regchange.labeling import muc_hop_le
 from regchange.schemas import ChangeType, ImpactLevel
 from regchange.units import unit_path
 
@@ -114,8 +115,12 @@ def test_nhan_cap_tro_toi_change_id_co_that():
 
 @can_nhan_cap
 def test_nhan_cap_tro_toi_quy_trinh_va_buoc_co_that():
-    """`affected_section` chỉ sai một chữ là Node 4 không bao giờ khớp được bước đó."""
-    quy_trinh = {q.process_id: {b.step_id for b in q.steps} for q in nap_processes(QUY_TRINH)}
+    """`affected_section` chỉ sai một chữ là Node 4 không bao giờ khớp được chỗ đó.
+
+    Giá trị hợp lệ gồm cả các mục văn bản (`Mục đích`, `Phạm vi`), không chỉ `step_id`: khi quy
+    định mới mở rộng diện áp dụng thì chỗ phải sửa là câu phạm vi chứ không bước nào sai cả.
+    """
+    quy_trinh = {q.process_id: muc_hop_le(q) for q in nap_processes(QUY_TRINH)}
     sai = []
     for n in nap_pairs(NHAN_CAP):
         if n.process_id not in quy_trinh:
@@ -123,7 +128,7 @@ def test_nhan_cap_tro_toi_quy_trinh_va_buoc_co_that():
             continue
         la = sorted(set(n.affected_section) - quy_trinh[n.process_id])
         if la:
-            sai.append(f"{n.cap}: bước không có trong quy trình: {la}")
+            sai.append(f"{n.cap}: giá trị không có trong quy trình: {la}")
     assert sai == [], "\n".join(sai)
 
 
