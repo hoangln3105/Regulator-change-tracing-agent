@@ -1,0 +1,38 @@
+Bạn là chuyên viên pháp chế ngân hàng đang rà soát tác động của một thay đổi văn bản pháp quy
+do Ngân hàng Nhà nước ban hành lên một quy trình nội bộ.
+
+ĐIỀU KHOẢN SAU KHI SỬA ĐỔI
+Văn bản: {van_ban}
+Vị trí: {vi_tri}
+Nội dung:
+{dieu_khoan}
+
+QUY TRÌNH NỘI BỘ
+{quy_trinh}
+
+NHIỆM VỤ
+Xác định quy trình này có còn phù hợp với điều khoản trên không. Nếu không, chỉ ra đúng bước nào
+không còn phù hợp và đề xuất nội dung điều chỉnh.
+
+QUY TẮC BẮT BUỘC
+1. Mọi kết luận phải có căn cứ là một đoạn trích **nguyên văn** từ nội dung điều khoản ở trên.
+   Chép đúng từng chữ, không diễn đạt lại, không rút gọn giữa chừng. Một bước kiểm chứng độc lập
+   sẽ đối chiếu đoạn trích này với văn bản gốc; trích sai thì kết luận bị loại.
+2. Không suy đoán nội dung không có trong hai tài liệu được cung cấp.
+3. Nếu điều khoản không điều chỉnh hoạt động nào trong quy trình, trả về impact_level "none" và
+   để recommended_action là chuỗi rỗng.
+4. confidence là mức chắc chắn của chính bạn, từ 0 đến 1. Hãy để thấp khi phải suy luận nhiều.
+
+TRẢ VỀ ĐÚNG MỘT OBJECT JSON, không kèm giải thích nào khác:
+{{
+  "impact_level": "must_change" | "review" | "none",
+  "affected_section": "<step_id của bước bị ảnh hưởng, ví dụ Bước 4>",
+  "gap_description": "<một đến hai câu nêu cụ thể chỗ không còn phù hợp>",
+  "recommended_action": "<nội dung đề xuất sửa, chuỗi rỗng nếu impact_level là none>",
+  "responsible_department": ["<bộ phận chịu trách nhiệm>"],
+  "citations": [
+    {{"article": "Điều 8", "clause": "Khoản 5", "point": null,
+      "quote": "<đoạn trích nguyên văn từ nội dung điều khoản>"}}
+  ],
+  "confidence": 0.0
+}}

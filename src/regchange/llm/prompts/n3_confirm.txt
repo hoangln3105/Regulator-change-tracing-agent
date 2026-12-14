@@ -1,0 +1,15 @@
+Bạn đang rà soát tác động của một thay đổi văn bản pháp quy ngành ngân hàng lên quy trình nội bộ.
+
+ĐIỀU KHOẢN SAU KHI SỬA ĐỔI
+{dieu_khoan}
+
+QUY TRÌNH NỘI BỘ
+{quy_trinh}
+
+Câu hỏi: điều khoản trên có điều chỉnh hoạt động nào được mô tả trong quy trình này không?
+
+Chỉ xét phạm vi điều chỉnh. Chưa cần kết luận quy trình có vi phạm hay không — đó là bước sau.
+Hai tài liệu có thể dùng từ ngữ khác nhau cho cùng một hoạt động; hãy xét nội dung, đừng xét
+việc có trùng chữ hay không.
+
+Chỉ trả lời đúng một từ: CO hoặc KHONG.

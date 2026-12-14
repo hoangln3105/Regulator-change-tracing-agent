@@ -1,0 +1,156 @@
+{
+  "$defs": {
+    "Citation": {
+      "properties": {
+        "document": {
+          "examples": [
+            "50/2024/TT-NHNN as amended by 77/2025/TT-NHNN"
+          ],
+          "title": "Document",
+          "type": "string"
+        },
+        "article": {
+          "title": "Article",
+          "type": "string"
+        },
+        "clause": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clause"
+        },
+        "point": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Point"
+        },
+        "quote": {
+          "description": "đoạn trích nguyên văn, Node 5 so khớp chuỗi",
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        }
+      },
+      "required": [
+        "document",
+        "article",
+        "quote"
+      ],
+      "title": "Citation",
+      "type": "object"
+    },
+    "ImpactLevel": {
+      "enum": [
+        "must_change",
+        "review",
+        "none"
+      ],
+      "title": "ImpactLevel",
+      "type": "string"
+    },
+    "VerificationStatus": {
+      "enum": [
+        "pending",
+        "verified",
+        "unverified",
+        "needs_manual"
+      ],
+      "title": "VerificationStatus",
+      "type": "string"
+    }
+  },
+  "properties": {
+    "impact_id": {
+      "title": "Impact Id",
+      "type": "string"
+    },
+    "change_id": {
+      "title": "Change Id",
+      "type": "string"
+    },
+    "process_id": {
+      "examples": [
+        "QT-IT-03"
+      ],
+      "title": "Process Id",
+      "type": "string"
+    },
+    "affected_section": {
+      "examples": [
+        "Bước 4"
+      ],
+      "title": "Affected Section",
+      "type": "string"
+    },
+    "impact_level": {
+      "$ref": "#/$defs/ImpactLevel"
+    },
+    "gap_description": {
+      "title": "Gap Description",
+      "type": "string"
+    },
+    "recommended_action": {
+      "title": "Recommended Action",
+      "type": "string"
+    },
+    "responsible_department": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Responsible Department",
+      "type": "array"
+    },
+    "deadline": {
+      "format": "date",
+      "title": "Deadline",
+      "type": "string"
+    },
+    "citations": {
+      "items": {
+        "$ref": "#/$defs/Citation"
+      },
+      "minItems": 1,
+      "title": "Citations",
+      "type": "array"
+    },
+    "verification_status": {
+      "$ref": "#/$defs/VerificationStatus",
+      "default": "pending"
+    },
+    "confidence": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Confidence",
+      "type": "number"
+    }
+  },
+  "required": [
+    "impact_id",
+    "change_id",
+    "process_id",
+    "affected_section",
+    "impact_level",
+    "gap_description",
+    "recommended_action",
+    "responsible_department",
+    "deadline",
+    "citations",
+    "confidence"
+  ],
+  "title": "ImpactRecord",
+  "type": "object"
+}

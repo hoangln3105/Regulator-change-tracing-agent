@@ -1,0 +1,44 @@
+process_id: QT-CN-03
+title: Thay đổi thông tin liên lạc và số điện thoại nhận mã xác nhận
+departments:
+  - Trung tâm Dịch vụ khách hàng
+  - Khối Ngân hàng số
+purpose: >-
+  Quy định trình tự tiếp nhận và xử lý yêu cầu thay đổi địa chỉ thư điện tử, số điện thoại nhận
+  mã xác nhận và các thông tin liên lạc khác của khách hàng.
+scope: Áp dụng cho khách hàng cá nhân và khách hàng tổ chức đang sử dụng dịch vụ ngân hàng điện tử.
+legal_basis:
+  - 50/2024/TT-NHNN
+
+steps:
+  - step_id: Bước 1
+    text: >-
+      Khách hàng thông báo ngay cho đơn vị bất kỳ thay đổi nào liên quan đến địa chỉ thư điện tử
+      và số điện thoại di động, bằng văn bản hoặc hình thức khác theo quy định của đơn vị; khách
+      hàng chịu mọi rủi ro phát sinh cho đến khi đơn vị hoàn tất việc thay đổi.
+  - step_id: Bước 2
+    text: >-
+      Trường hợp thay đổi số điện thoại nhận mã xác nhận, khách hàng phải đến điểm giao dịch của
+      đơn vị để cập nhật thông tin.
+  - step_id: Bước 3
+    text: >-
+      Trường hợp nhà mạng xác nhận số điện thoại đăng ký không còn thuộc sở hữu của khách hàng,
+      đơn vị liên hệ mời khách hàng đến điểm giao dịch xác minh số điện thoại chính chủ hoặc thay
+      đổi số điện thoại sử dụng dịch vụ.
+  - step_id: Bước 4
+    text: >-
+      Nếu sau 07 ngày khách hàng chưa thực hiện, đơn vị tạm khóa dịch vụ; nếu sau 14 ngày, đơn vị
+      chấm dứt dịch vụ, trong mọi trường hợp không quá 30 ngày kể từ ngày xác nhận thông báo.
+  - step_id: Bước 5
+    text: >-
+      Giao dịch viên cập nhật thông tin vào hệ thống quản lý khách hàng và gửi thông báo kết quả
+      cho khách hàng.
+
+is_simulated: true
+sources:
+  - >-
+    Vietcombank, "Điều khoản và điều kiện sử dụng dịch vụ Ngân hàng điện tử — Khách hàng doanh
+    nghiệp", Điều 3.4(a), Điều 4.4, Điều 4.5, Điều 7.11 — vcbdigibiz.vietcombank.com.vn
+  - >-
+    Vietcombank, "Điều khoản và điều kiện sử dụng dịch vụ Ngân hàng điện tử — Khách hàng cá
+    nhân", Mục B.2.4, B.5.4

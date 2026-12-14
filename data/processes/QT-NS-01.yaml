@@ -1,0 +1,40 @@
+process_id: QT-NS-01
+title: Tuyển dụng nhân sự Khối Công nghệ thông tin
+departments:
+  - Khối Quản trị nguồn nhân lực
+  - Khối Công nghệ thông tin
+purpose: >-
+  Quy định trình tự tuyển dụng nhân sự cho các vị trí thuộc Khối Công nghệ thông tin, từ khi
+  phát sinh nhu cầu đến khi ký hợp đồng lao động.
+scope: Áp dụng cho vị trí tuyển dụng mới và tuyển dụng thay thế thuộc Khối Công nghệ thông tin.
+legal_basis: []
+
+steps:
+  - step_id: Bước 1
+    text: >-
+      Đơn vị có nhu cầu lập phiếu đề nghị tuyển dụng nêu vị trí, số lượng và yêu cầu năng lực,
+      gửi Khối Quản trị nguồn nhân lực.
+  - step_id: Bước 2
+    text: >-
+      Khối Quản trị nguồn nhân lực đăng thông báo tuyển dụng, tiếp nhận và sàng lọc hồ sơ ứng
+      viên theo yêu cầu năng lực đã duyệt.
+  - step_id: Bước 3
+    text: >-
+      Hội đồng tuyển dụng tổ chức phỏng vấn chuyên môn và đánh giá ứng viên theo thang điểm
+      thống nhất.
+  - step_id: Bước 4
+    text: >-
+      Khối Quản trị nguồn nhân lực trình kết quả tuyển dụng để cấp có thẩm quyền phê duyệt và
+      gửi thư mời nhận việc tới ứng viên trúng tuyển.
+  - step_id: Bước 5
+    text: >-
+      Ký hợp đồng lao động, cấp tài khoản nội bộ và tổ chức đào tạo hội nhập cho nhân sự mới
+      trong tháng đầu làm việc.
+
+is_simulated: true
+sources:
+  - >-
+    APQC Process Classification Framework (PCF) — Banking PCF, phiên bản 7.2.2, nhóm quy trình
+    hỗ trợ "Develop and Manage Human Capital" (tuyển dụng, tiếp nhận nhân sự):
+    apqc.org/pcf-pdf-banking. Dùng làm MẪU ÂM: quy trình thuộc nhóm hỗ trợ, không nằm trong
+    phạm vi điều chỉnh của TT 50/2024 dù có nhắc tới Khối Công nghệ thông tin.

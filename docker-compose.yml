@@ -1,0 +1,16 @@
+services:
+  db:
+    image: mirror.gcr.io/pgvector/pgvector:0.8.0-pg17  # mirror vì CDN Docker Hub bị chặn trên mạng này
+    container_name: regchange-db
+    environment:
+      POSTGRES_USER: regchange
+      POSTGRES_PASSWORD: regchange
+      POSTGRES_DB: regchange
+    ports:
+      - "5434:5432"  # 5432: PostgreSQL Windows, 5433: P-224
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db:/docker-entrypoint-initdb.d:ro
+
+volumes:
+  pgdata:

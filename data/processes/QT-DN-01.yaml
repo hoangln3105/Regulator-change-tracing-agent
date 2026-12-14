@@ -1,0 +1,46 @@
+process_id: QT-DN-01
+title: Phân quyền người dùng và cấu hình quy trình duyệt giao dịch của khách hàng tổ chức
+departments:
+  - Khối Khách hàng doanh nghiệp
+  - Trung tâm Vận hành
+purpose: >-
+  Quy định việc thiết lập cấp độ duyệt, phân quyền người dùng và cấu hình quy trình duyệt giao
+  dịch trên hệ thống Online Banking của khách hàng tổ chức.
+scope: Áp dụng cho khách hàng tổ chức sử dụng hệ thống Online Banking dành cho khách hàng doanh nghiệp.
+legal_basis:
+  - 50/2024/TT-NHNN
+
+steps:
+  - step_id: Bước 1
+    text: >-
+      Tại chức năng Quản lý cấu hình, khách hàng tổ chức chọn tab Quản lý cấp độ duyệt, thêm mới
+      và đặt tên cấp độ duyệt.
+  - step_id: Bước 2
+    text: >-
+      Tại tab Quản lý người dùng, khách hàng tổ chức thêm mới người dùng và chọn chức năng cho
+      người dùng theo cấp độ đã tạo.
+  - step_id: Bước 3
+    text: >-
+      Tại tab Quản lý hạn mức thực hiện giao dịch, khách hàng tổ chức thiết lập hạn mức giao dịch
+      cho từng người dùng.
+  - step_id: Bước 4
+    text: >-
+      Tại tab Quản lý quy trình duyệt giao dịch, khách hàng tổ chức thêm mới quy trình giao dịch,
+      xác định số cấp bậc duyệt của quy trình và lưu lại.
+  - step_id: Bước 5
+    text: >-
+      Tại tab Quản lý hạn mức duyệt theo cấp bậc, khách hàng tổ chức gán hạn mức duyệt tương ứng
+      cho từng cấp bậc trong quy trình.
+  - step_id: Bước 6
+    text: >-
+      Khi cần ngừng quyền của một người dùng, khách hàng tổ chức chọn chức năng Khóa; người dùng
+      chuyển sang trạng thái tạm dừng.
+
+is_simulated: true
+sources:
+  - >-
+    Eximbank, "Tài liệu hướng dẫn sử dụng Online Banking Khách hàng doanh nghiệp", 174 trang,
+    mục II.3.9.1 "Quản lý cấu hình": Quản lý cấp độ duyệt (tr. 141), Quản lý người dùng
+    (tr. 146), Quản lý hạn mức thực hiện giao dịch (tr. 150), Quản lý quy trình duyệt giao dịch
+    (tr. 152), Quản lý hạn mức duyệt giao dịch (tr. 157), Quản lý hạn mức duyệt theo cấp bậc
+    (tr. 159) — media.eximbank.com.vn

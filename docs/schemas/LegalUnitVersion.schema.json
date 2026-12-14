@@ -1,0 +1,126 @@
+{
+  "$defs": {
+    "UnitLevel": {
+      "enum": [
+        "article",
+        "clause",
+        "point",
+        "appendix"
+      ],
+      "title": "UnitLevel",
+      "type": "string"
+    }
+  },
+  "description": "Một phiên bản nội dung của một đơn vị Điều/Khoản/Điểm trong văn bản gốc.\n\nMỗi lần sửa đổi sinh một phiên bản mới; truy vấn \"có hiệu lực tại ngày X\" chọn phiên bản\ncó effective_from <= X < effective_to.",
+  "properties": {
+    "unit_path": {
+      "examples": [
+        "50/2024/TT-NHNN/D8/K5"
+      ],
+      "title": "Unit Path",
+      "type": "string"
+    },
+    "document": {
+      "description": "so_hieu văn bản gốc chứa đơn vị này",
+      "title": "Document",
+      "type": "string"
+    },
+    "level": {
+      "$ref": "#/$defs/UnitLevel"
+    },
+    "article": {
+      "examples": [
+        "Điều 8"
+      ],
+      "title": "Article",
+      "type": "string"
+    },
+    "clause": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "examples": [
+        "Khoản 5"
+      ],
+      "title": "Clause"
+    },
+    "point": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "examples": [
+        "Điểm a"
+      ],
+      "title": "Point"
+    },
+    "text": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "None nếu phiên bản này là trạng thái bị bãi bỏ",
+      "title": "Text"
+    },
+    "version": {
+      "minimum": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "effective_from": {
+      "format": "date",
+      "title": "Effective From",
+      "type": "string"
+    },
+    "effective_to": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Effective To"
+    },
+    "applicable_subject": {
+      "default": "all",
+      "title": "Applicable Subject",
+      "type": "string"
+    },
+    "introduced_by": {
+      "description": "so_hieu văn bản tạo ra phiên bản này",
+      "title": "Introduced By",
+      "type": "string"
+    }
+  },
+  "required": [
+    "unit_path",
+    "document",
+    "level",
+    "article",
+    "text",
+    "version",
+    "effective_from",
+    "introduced_by"
+  ],
+  "title": "LegalUnitVersion",
+  "type": "object"
+}

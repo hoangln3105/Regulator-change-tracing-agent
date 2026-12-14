@@ -1,0 +1,41 @@
+process_id: QT-IT-01
+title: Kiểm thử an toàn, bảo mật ứng dụng di động trước khi phát hành
+departments:
+  - Khối Công nghệ thông tin
+  - Phòng An ninh thông tin
+purpose: >-
+  Quy định nội dung và trình tự kiểm thử an toàn, bảo mật bắt buộc đối với ứng dụng di động
+  trước khi phát hành lên kho ứng dụng.
+scope: Áp dụng cho ứng dụng ngân hàng số trên nền tảng iOS và Android do đơn vị phát hành.
+legal_basis:
+  - 50/2024/TT-NHNN
+
+steps:
+  - step_id: Bước 1
+    text: >-
+      Phòng An ninh thông tin xác định hồ sơ yêu cầu kiểm thử (profile) áp dụng cho đợt phát
+      hành và lập danh mục kiểm tra theo Bảng kiểm OWASP Mobile Application Security.
+  - step_id: Bước 2
+    text: >-
+      Thực hiện kiểm tra theo các nhóm yêu cầu của OWASP MASVS về lưu trữ, mã hóa, xác thực, kết
+      nối mạng, nền tảng, mã nguồn và quyền riêng tư.
+  - step_id: Bước 3
+    text: >-
+      Đối chiếu từng yêu cầu với các ca kiểm thử tương ứng trong OWASP MASTG và ghi nhận kết quả
+      đạt hoặc không đạt cho từng ca.
+  - step_id: Bước 4
+    text: >-
+      Dò quét phát hiện lỗ hổng, điểm yếu về mặt kỹ thuật trên môi trường kiểm thử và phân loại
+      mức độ nghiêm trọng của từng lỗ hổng phát hiện được.
+  - step_id: Bước 5
+    text: >-
+      Lập báo cáo kết quả kiểm thử gửi Khối Công nghệ thông tin; hồ sơ phát hành chỉ được phê
+      duyệt khi không còn lỗ hổng ở mức cao hoặc nghiêm trọng chưa xử lý.
+
+is_simulated: true
+sources:
+  - >-
+    OWASP Mobile Application Security — MASVS (Mobile Application Security Verification
+    Standard) và MASTG (Mobile Application Security Testing Guide), MAS Checklist:
+    github.com/OWASP/MASVS, devguide.owasp.org/04-design/03-mas-checklist. Đây chính là bộ yêu
+    cầu mà TT 50/2024 (sửa đổi bởi TT 77/2025) Điều 7 khoản 3 điểm c dẫn chiếu.

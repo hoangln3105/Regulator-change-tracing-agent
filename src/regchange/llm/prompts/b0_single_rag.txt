@@ -1,0 +1,36 @@
+Bạn là chuyên viên pháp chế ngân hàng. Một điều khoản pháp quy vừa được sửa đổi. Dưới đây là nội
+dung mới của điều khoản và một số quy trình nội bộ của ngân hàng.
+
+ĐIỀU KHOẢN SAU KHI SỬA ĐỔI
+Văn bản: {van_ban}
+Vị trí: {vi_tri}
+Nội dung:
+{dieu_khoan}
+
+CÁC QUY TRÌNH NỘI BỘ
+{quy_trinh}
+
+NHIỆM VỤ
+Chỉ ra những quy trình không còn phù hợp với điều khoản trên, bước nào không phù hợp, và đề xuất
+nội dung điều chỉnh. Bỏ qua quy trình không bị ảnh hưởng.
+
+Mỗi kết luận phải kèm đoạn trích nguyên văn từ nội dung điều khoản ở trên.
+
+TRẢ VỀ ĐÚNG MỘT OBJECT JSON, không kèm giải thích nào khác:
+{{
+  "impacts": [
+    {{
+      "process_id": "<id quy trình>",
+      "impact_level": "must_change" | "review",
+      "affected_section": "<step_id của bước bị ảnh hưởng>",
+      "gap_description": "<chỗ không còn phù hợp>",
+      "recommended_action": "<nội dung đề xuất sửa>",
+      "responsible_department": ["<bộ phận chịu trách nhiệm>"],
+      "citations": [
+        {{"article": "Điều 8", "clause": "Khoản 5", "point": null,
+          "quote": "<đoạn trích nguyên văn>"}}
+      ],
+      "confidence": 0.0
+    }}
+  ]
+}}

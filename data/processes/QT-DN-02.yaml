@@ -1,0 +1,44 @@
+process_id: QT-DN-02
+title: Tạo lập và phê duyệt lệnh chuyển tiền của khách hàng tổ chức
+departments:
+  - Khối Khách hàng doanh nghiệp
+  - Trung tâm Thanh toán
+purpose: >-
+  Quy định trình tự khởi tạo, xác thực và phê duyệt lệnh chuyển tiền trên hệ thống Online
+  Banking của khách hàng tổ chức.
+scope: >-
+  Áp dụng cho lệnh chuyển tiền trong hệ thống và ngoài hệ thống, bao gồm chuyển tiền theo lô,
+  của khách hàng tổ chức.
+legal_basis:
+  - 50/2024/TT-NHNN
+
+steps:
+  - step_id: Bước 1
+    text: Người dùng chọn menu Chuyển tiền và chọn tab Chuyển tiền tương ứng với loại lệnh.
+  - step_id: Bước 2
+    text: >-
+      Tại màn hình Khởi tạo, người dùng nhập thông tin giao dịch gồm tài khoản trích nợ, người
+      thụ hưởng, số tiền và nội dung chuyển tiền.
+  - step_id: Bước 3
+    text: >-
+      Sau khi nhập thông tin giao dịch hoàn chỉnh, người dùng kiểm tra lại và gửi giao dịch sang
+      trạng thái chờ duyệt.
+  - step_id: Bước 4
+    text: >-
+      Hệ thống hiển thị thông báo Giao dịch chờ duyệt và đối chiếu giao dịch với quy trình nội bộ
+      đã cấu hình tại chức năng Quản lý quy trình duyệt giao dịch.
+  - step_id: Bước 5
+    text: >-
+      Hệ thống kiểm tra trong quy trình có bao nhiêu cấp bậc để duyệt và kiểm tra hạn mức duyệt
+      giao dịch của cấp bậc được gán vào người dùng.
+  - step_id: Bước 6
+    text: >-
+      Người dùng có quyền duyệt đăng nhập và thực hiện duyệt giao dịch tại chức năng Giao dịch
+      chờ duyệt; hệ thống tiếp nhận lệnh đã duyệt để hạch toán.
+
+is_simulated: true
+sources:
+  - >-
+    Eximbank, "Tài liệu hướng dẫn sử dụng Online Banking Khách hàng doanh nghiệp", 174 trang,
+    mục II.3.4.1 "Chuyển tiền" (tr. 34, 69), II.3.4.2 "Chuyển tiền theo lô" (tr. 88), và quy
+    trình duyệt tại tr. 163 — media.eximbank.com.vn

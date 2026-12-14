@@ -1,0 +1,46 @@
+process_id: QT-IT-02
+title: Kích hoạt và hủy kích hoạt ứng dụng Smart OTP
+departments:
+  - Khối Công nghệ thông tin
+  - Trung tâm Dịch vụ khách hàng
+purpose: >-
+  Quy định trình tự đăng ký, kích hoạt và hủy kích hoạt hình thức xác nhận Smart OTP trên thiết
+  bị di động của khách hàng.
+scope: Áp dụng cho khách hàng cá nhân và khách hàng tổ chức đăng ký sử dụng Smart OTP.
+legal_basis:
+  - 50/2024/TT-NHNN
+
+steps:
+  - step_id: Bước 1
+    text: >-
+      Khách hàng đăng nhập dịch vụ ngân hàng điện tử, vào chức năng Cài đặt và chọn tab Kích
+      hoạt / Hủy kích hoạt Smart OTP.
+  - step_id: Bước 2
+    text: >-
+      Khách hàng chọn lấy OTP bằng phương thức xác thực SMS và chọn "Lấy OTP"; hệ thống gửi mã
+      tới số điện thoại đã đăng ký.
+  - step_id: Bước 3
+    text: Khách hàng nhập mã SMS OTP nhận được và chọn "Kích hoạt".
+  - step_id: Bước 4
+    text: >-
+      Khách hàng mở ứng dụng Smart OTP trên thiết bị di động, chọn "Quét mã QR" và quét mã hiển
+      thị trên màn hình để hoàn tất liên kết thiết bị.
+  - step_id: Bước 5
+    text: >-
+      Điều kiện sử dụng Smart OTP: thiết bị di động đã cài đặt và kích hoạt ứng dụng, thiết lập
+      chế độ tự động cập nhật ngày giờ, có đặt mật khẩu thiết bị, và không hỗ trợ các thiết bị di
+      động đã can thiệp ở mức độ hệ điều hành.
+  - step_id: Bước 6
+    text: >-
+      Khi cần hủy, khách hàng vào chức năng Cài đặt và chọn Hủy kích hoạt Smart OTP; hệ thống thu
+      hồi liên kết thiết bị.
+
+is_simulated: true
+sources:
+  - >-
+    Eximbank, "Tài liệu hướng dẫn sử dụng Online Banking Khách hàng doanh nghiệp", 174 trang,
+    mục II.3.9.6 "Kích hoạt / Hủy kích hoạt Eximbank Smart OTP" (tr. 169–173) —
+    media.eximbank.com.vn
+  - >-
+    Vietcombank, "Điều khoản và điều kiện sử dụng dịch vụ Ngân hàng điện tử — Khách hàng cá
+    nhân", Điều 2.26 và Mục C.1(d) về điều kiện sử dụng VCB-Smart OTP

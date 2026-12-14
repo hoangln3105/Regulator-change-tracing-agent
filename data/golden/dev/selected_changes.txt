@@ -1,0 +1,11 @@
+# 8 thay đổi được chọn để gán nhãn tầng 2 (8 × 10 quy trình = 80 cặp).
+# Tiêu chí chọn: xem data/golden/dev/README.md
+# Đổi id nào cũng được, công cụ label_pairs.py đọc thẳng file này.
+TT77_2025_D8_K1a
+TT77_2025_D8_K5
+TT77_2025_D7_K3_Dc
+TT77_2025_D7_K6_Dg
+TT77_2025_D10_K2
+TT77_2025_D3_K3_Da
+TT77_2025_D21
+TT77_2025_PL02

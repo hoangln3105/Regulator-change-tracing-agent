@@ -1,0 +1,44 @@
+process_id: QT-CN-02
+title: Đăng ký và quản lý thanh toán hóa đơn tự động
+departments:
+  - Trung tâm Thanh toán
+  - Khối Ngân hàng số
+purpose: >-
+  Quy định trình tự đăng ký, thực hiện và hủy thỏa thuận định kỳ tự động trích nợ tài khoản
+  thanh toán hoặc thẻ của khách hàng để thanh toán hóa đơn.
+scope: >-
+  Áp dụng cho dịch vụ thanh toán hóa đơn tự động và nạp tiền ví điện tử định kỳ của khách hàng
+  cá nhân và khách hàng tổ chức.
+legal_basis:
+  - 50/2024/TT-NHNN
+
+steps:
+  - step_id: Bước 1
+    text: >-
+      Khách hàng chọn chức năng Đăng ký hóa đơn tự động, hệ thống hiển thị màn hình khai báo
+      thông tin đăng ký thanh toán hóa đơn tự động.
+  - step_id: Bước 2
+    text: >-
+      Khách hàng nhập thông tin theo yêu cầu và chọn "Lấy thông tin" để hệ thống kiểm tra tính
+      hợp lệ của thông tin khách hàng.
+  - step_id: Bước 3
+    text: Khách hàng chọn "Tiếp tục" để chuyển đến màn hình xác thực giao dịch.
+  - step_id: Bước 4
+    text: Khách hàng xác thực giao dịch và chọn "Xác nhận"; hệ thống hiển thị thông báo kết quả.
+  - step_id: Bước 5
+    text: >-
+      Theo thỏa thuận đã đăng ký, đơn vị định kỳ tự động trích nợ tài khoản thanh toán hoặc thẻ
+      của khách hàng để thanh toán hóa đơn mà không cần yêu cầu giao dịch từng lần.
+  - step_id: Bước 6
+    text: >-
+      Khách hàng tra cứu và hủy thỏa thuận tại chức năng Quản lý thanh toán hóa đơn tự động; hệ
+      thống dừng trích nợ từ kỳ thanh toán kế tiếp.
+
+is_simulated: true
+sources:
+  - >-
+    Eximbank, "Tài liệu hướng dẫn sử dụng Online Banking Khách hàng doanh nghiệp", 174 trang,
+    mục II.3.5.2 "Thanh toán hóa đơn tự động" (tr. 124–126) — media.eximbank.com.vn
+  - >-
+    Vietcombank, "Điều khoản và điều kiện sử dụng dịch vụ Ngân hàng điện tử — Khách hàng cá
+    nhân", Điều 1.5 (VCB-Auto Debit), Mục B.6.1

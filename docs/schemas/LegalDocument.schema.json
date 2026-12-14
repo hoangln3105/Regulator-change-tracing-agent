@@ -1,0 +1,65 @@
+{
+  "properties": {
+    "doc_id": {
+      "examples": [
+        "50_2024_TT-NHNN"
+      ],
+      "title": "Doc Id",
+      "type": "string"
+    },
+    "so_hieu": {
+      "examples": [
+        "50/2024/TT-NHNN"
+      ],
+      "title": "So Hieu",
+      "type": "string"
+    },
+    "loai_van_ban": {
+      "examples": [
+        "Thông tư"
+      ],
+      "title": "Loai Van Ban",
+      "type": "string"
+    },
+    "co_quan": {
+      "examples": [
+        "NHNN"
+      ],
+      "title": "Co Quan",
+      "type": "string"
+    },
+    "ngay_ban_hanh": {
+      "format": "date",
+      "title": "Ngay Ban Hanh",
+      "type": "string"
+    },
+    "ngay_hieu_luc": {
+      "format": "date",
+      "title": "Ngay Hieu Luc",
+      "type": "string"
+    },
+    "source_url": {
+      "title": "Source Url",
+      "type": "string"
+    },
+    "amends": {
+      "description": "so_hieu các văn bản bị sửa đổi",
+      "items": {
+        "type": "string"
+      },
+      "title": "Amends",
+      "type": "array"
+    }
+  },
+  "required": [
+    "doc_id",
+    "so_hieu",
+    "loai_van_ban",
+    "co_quan",
+    "ngay_ban_hanh",
+    "ngay_hieu_luc",
+    "source_url"
+  ],
+  "title": "LegalDocument",
+  "type": "object"
+}

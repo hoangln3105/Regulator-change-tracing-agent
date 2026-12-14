@@ -1,0 +1,143 @@
+{
+  "$defs": {
+    "ChangeType": {
+      "enum": [
+        "modify",
+        "add",
+        "repeal",
+        "replace"
+      ],
+      "title": "ChangeType",
+      "type": "string"
+    },
+    "EffectivePeriod": {
+      "description": "Một mốc hiệu lực cho một nhóm đối tượng.\n\nTT 77/2025 có mốc chung 01/03/2026 và mốc riêng 01/10/2026 cho đơn vị chỉ phục vụ khách hàng\ntổ chức, nên một thay đổi có thể mang nhiều mốc.",
+      "properties": {
+        "effective_date": {
+          "format": "date",
+          "title": "Effective Date",
+          "type": "string"
+        },
+        "applicable_subject": {
+          "default": "all",
+          "examples": [
+            "all",
+            "don_vi_chi_to_chuc"
+          ],
+          "title": "Applicable Subject",
+          "type": "string"
+        }
+      },
+      "required": [
+        "effective_date"
+      ],
+      "title": "EffectivePeriod",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "change_id": {
+      "examples": [
+        "TT77_2025_Dieu8_Khoan5"
+      ],
+      "title": "Change Id",
+      "type": "string"
+    },
+    "source_document": {
+      "description": "văn bản sửa đổi",
+      "examples": [
+        "77/2025/TT-NHNN"
+      ],
+      "title": "Source Document",
+      "type": "string"
+    },
+    "source_location": {
+      "description": "vị trí câu sửa đổi trong văn bản sửa đổi",
+      "examples": [
+        "Điều 5, Khoản 3"
+      ],
+      "title": "Source Location",
+      "type": "string"
+    },
+    "target_document": {
+      "description": "văn bản bị sửa",
+      "examples": [
+        "50/2024/TT-NHNN"
+      ],
+      "title": "Target Document",
+      "type": "string"
+    },
+    "change_type": {
+      "$ref": "#/$defs/ChangeType"
+    },
+    "affected_article": {
+      "examples": [
+        "Điều 8"
+      ],
+      "title": "Affected Article",
+      "type": "string"
+    },
+    "affected_clause": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "examples": [
+        "Khoản 5"
+      ],
+      "title": "Affected Clause"
+    },
+    "affected_point": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "examples": [
+        "Điểm a"
+      ],
+      "title": "Affected Point"
+    },
+    "new_text": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "None khi change_type = repeal",
+      "title": "New Text"
+    },
+    "effective": {
+      "items": {
+        "$ref": "#/$defs/EffectivePeriod"
+      },
+      "minItems": 1,
+      "title": "Effective",
+      "type": "array"
+    }
+  },
+  "required": [
+    "change_id",
+    "source_document",
+    "source_location",
+    "target_document",
+    "change_type",
+    "affected_article",
+    "effective"
+  ],
+  "title": "ChangeRecord",
+  "type": "object"
+}

@@ -1,0 +1,45 @@
+process_id: QT-CN-01
+title: Đăng nhập và quản lý mật khẩu ứng dụng ngân hàng số dành cho khách hàng cá nhân
+departments:
+  - Khối Ngân hàng số
+  - Trung tâm Dịch vụ khách hàng
+purpose: >-
+  Quy định các hình thức đăng nhập ứng dụng ngân hàng số của khách hàng cá nhân và nghĩa vụ
+  quản lý mật khẩu đăng nhập.
+scope: Áp dụng cho khách hàng cá nhân sử dụng ứng dụng ngân hàng số trên thiết bị di động.
+legal_basis:
+  - 50/2024/TT-NHNN
+
+steps:
+  - step_id: Bước 1
+    text: >-
+      Khách hàng đăng nhập bằng Mật khẩu đăng nhập dịch vụ (MPIN) do khách hàng thiết lập trên
+      ứng dụng.
+  - step_id: Bước 2
+    text: >-
+      Khách hàng được đăng nhập bằng sinh trắc học thiết bị nếu thiết bị di động có tính năng mở
+      khóa bằng sinh trắc học và khách hàng đã thực hiện giao dịch thành công bằng SMS OTP trên
+      thiết bị đó.
+  - step_id: Bước 3
+    text: >-
+      Trường hợp khách hàng đăng nhập bằng sinh trắc học, không áp dụng hình thức xác nhận sinh
+      trắc học khi thực hiện giao dịch trong phiên đăng nhập đó.
+  - step_id: Bước 4
+    text: >-
+      Khách hàng đổi mật khẩu khi có yêu cầu từ dịch vụ và không đặt mật khẩu gắn với thông tin
+      cá nhân như số giấy tờ tùy thân, tên, ngày sinh.
+  - step_id: Bước 5
+    text: >-
+      Khách hàng nhập sai thông tin định danh quá số lần cho phép theo quy định của đơn vị trong
+      từng thời kỳ thì dịch vụ bị tạm khóa.
+  - step_id: Bước 6
+    text: >-
+      Khi nghi ngờ lộ thông tin đăng nhập, khách hàng thay đổi ngay mật khẩu đăng nhập của dịch
+      vụ và thông báo cho tổng đài hoặc điểm giao dịch.
+
+is_simulated: true
+sources:
+  - >-
+    Vietcombank, "Điều khoản và điều kiện sử dụng dịch vụ Ngân hàng điện tử — Khách hàng cá
+    nhân", áp dụng từ 20/04/2026, Điều 2.22, 2.23, 2.25, 2.28, Mục B.1.4, B.1.9, B.5.3, Mục C.1(a)
+    — digibankm5.vietcombank.com.vn

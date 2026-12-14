@@ -1,0 +1,88 @@
+{
+  "$defs": {
+    "ProcessStep": {
+      "properties": {
+        "step_id": {
+          "examples": [
+            "Bước 4"
+          ],
+          "title": "Step Id",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "step_id",
+        "text"
+      ],
+      "title": "ProcessStep",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "process_id": {
+      "examples": [
+        "QT-IT-03"
+      ],
+      "title": "Process Id",
+      "type": "string"
+    },
+    "title": {
+      "examples": [
+        "Đăng nhập Mobile Banking"
+      ],
+      "title": "Title",
+      "type": "string"
+    },
+    "departments": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Departments",
+      "type": "array"
+    },
+    "purpose": {
+      "title": "Purpose",
+      "type": "string"
+    },
+    "scope": {
+      "title": "Scope",
+      "type": "string"
+    },
+    "legal_basis": {
+      "description": "so_hieu văn bản căn cứ",
+      "items": {
+        "type": "string"
+      },
+      "title": "Legal Basis",
+      "type": "array"
+    },
+    "steps": {
+      "items": {
+        "$ref": "#/$defs/ProcessStep"
+      },
+      "minItems": 1,
+      "title": "Steps",
+      "type": "array"
+    },
+    "is_simulated": {
+      "default": true,
+      "title": "Is Simulated",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "process_id",
+    "title",
+    "departments",
+    "purpose",
+    "scope",
+    "steps"
+  ],
+  "title": "InternalProcess",
+  "type": "object"
+}

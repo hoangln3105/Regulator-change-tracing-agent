@@ -1,0 +1,49 @@
+# Mẫu nhãn tầng 1 — thay đổi do TT 77/2025 gây ra trên TT 50/2024.
+#
+# Chép file này thành data/golden/dev/tt77_changes.yaml rồi gán nhãn vào đó.
+# Kiểm tra bất cứ lúc nào:  uv run python scripts/build_golden.py --check
+# Dịch sang JSONL khi xong: uv run python scripts/build_golden.py
+#
+# Nguồn đọc: data/processed/legal/77_2025_TT-NHNN.txt  (câu lệnh sửa đổi + nội dung mới)
+#            data/processed/legal/50_2024_TT-NHNN.units.jsonl  (đơn vị nào đã có sẵn)
+# Quy tắc:   docs/annotation-guideline.md
+#
+# ⚠ Gán nhãn **trước khi** xem đầu ra của Node 1. Nếu chép từ đó thì recall đo được là 100%
+#   theo định nghĩa, và con số đó không nói gì về chất lượng của Node 1.
+
+defaults:
+  source_document: "77/2025/TT-NHNN"
+  target_document: "50/2024/TT-NHNN"
+  effective: chung # "chung" = 01/03/2026 cho mọi đối tượng
+  # "ba_moc" = thêm 01/07/2026 và 01/10/2026; chỉ dùng cho thay đổi
+  # thuộc TT 77 Điều 3 và Điều 10 (xem TT 77 Điều 12 khoản 2–3)
+
+changes:
+  # ── Bản ghi mẫu, xóa đi khi bắt đầu gán thật ────────────────────────────────
+  - change_id: TT77_2025_D1_K1_Dd # phải duy nhất; đặt theo đích trong TT 50
+    source_location: "Điều 1, Khoản 1" # vị trí CÂU LỆNH trong TT 77
+    change_type: add # modify | add | repeal | replace
+    affected_article: "Điều 1" # đích trong TT 50
+    affected_clause: "Khoản 1"
+    affected_point: "Điểm d"
+    # new_text: chép nguyên văn phần TRONG cặp nháy cong, KHÔNG chép dấu nháy.
+    # Trong khối |- dưới đây, dấu # là ký tự thật chứ không phải chú thích.
+    new_text: |-
+      d) Hoạt động cung ứng dịch vụ Tiền di động;
+
+  # ── Thay đổi mang ba mốc hiệu lực ──────────────────────────────────────────
+  # - change_id: TT77_2025_PL01
+  #   source_location: "Điều 10"
+  #   change_type: replace
+  #   affected_article: "Phụ lục số 01"
+  #   effective: ba_moc
+  #   new_text: |-
+  #     …nội dung phụ lục mới, lấy từ phần phụ lục cuối TT 77…
+
+  # ── Thay đổi bãi bỏ ────────────────────────────────────────────────────────
+  # - change_id: TT77_2025_D9_K2
+  #   source_location: "Điều 9"
+  #   change_type: repeal
+  #   affected_article: "Điều 9"
+  #   affected_clause: "Khoản 2"
+  #   new_text: null            # repeal bắt buộc để null

@@ -1,0 +1,47 @@
+# Mẫu quy trình nội bộ mô phỏng (đầu việc F — cần 10 file như thế này).
+#
+# Chép thành data/processes/<process_id>.yaml, mỗi quy trình một file.
+# Kiểm tra: uv run pytest tests/test_processes.py -v
+#
+# Đây là dữ liệu **mô phỏng**. Không chép quy trình thật của bất kỳ tổ chức nào vào repo:
+# mục 8 đề xuất xếp quy trình nội bộ thật vào diện dữ liệu nhạy cảm.
+#
+# ⚠ Các bước phải **dẫn được nguồn công khai**, không tự nghĩ ra. Trường `sources` là bắt buộc
+#   (tests/test_processes.py chặn nếu để trống). Nguồn dùng được, theo thứ tự ưu tiên:
+#     1. Sổ tay hướng dẫn sử dụng dịch vụ ngân hàng điện tử do chính ngân hàng công bố
+#        (vd. Eximbank, VPBank, Vietcombank, ICBC Hà Nội) — có sẵn định dạng "Bước N:".
+#     2. Điều khoản và điều kiện sử dụng dịch vụ ngân hàng điện tử công bố trên website.
+#     3. Chuẩn quốc tế được chính văn bản luật dẫn chiếu (vd. OWASP MASVS/MASTG).
+#     4. APQC Process Classification Framework — Banking PCF, cho các quy trình hỗ trợ.
+#   Quy trình nội bộ (SOP nghiệp vụ) thật của ngân hàng KHÔNG được công bố — đã khảo sát.
+#
+# Bộ 10 quy trình cần có cả **mẫu âm** — quy trình không liên quan gì tới TT 50 (tuyển dụng,
+# mua sắm, công tác phí). Không có mẫu âm thì precision của Node 3 luôn bằng 1 và vô nghĩa.
+
+process_id: QT-CN-01 # mã ngắn, duy nhất; dùng làm tên file
+title: Đăng nhập ứng dụng ngân hàng số dành cho khách hàng cá nhân
+departments: # bộ phận chịu trách nhiệm, ít nhất một
+  - Khối Ngân hàng số
+  - Trung tâm Vận hành
+purpose: Quy định các hình thức đăng nhập ứng dụng ngân hàng số của khách hàng cá nhân.
+scope: Áp dụng cho khách hàng cá nhân sử dụng ứng dụng trên thiết bị di động.
+legal_basis: # so_hieu văn bản căn cứ; để trống với mẫu âm
+  - 50/2024/TT-NHNN
+
+steps: # ít nhất 3 bước, step_id không trùng
+  - step_id: Bước 1
+    text: Khách hàng đăng nhập bằng Mật khẩu đăng nhập dịch vụ (MPIN) do khách hàng thiết lập.
+  - step_id: Bước 2
+    text: >-
+      Khách hàng được đăng nhập bằng sinh trắc học thiết bị nếu thiết bị có tính năng mở khóa
+      bằng sinh trắc học và đã thực hiện giao dịch thành công bằng SMS OTP trên thiết bị đó.
+  - step_id: Bước 3
+    text: Khách hàng đổi mật khẩu khi có yêu cầu từ dịch vụ.
+
+is_simulated: true # luôn để true
+
+# Ghi rõ tài liệu VÀ vị trí (trang hoặc số điều), để người đọc báo cáo tra ngược được.
+sources:
+  - >-
+    Vietcombank, "Điều khoản và điều kiện sử dụng dịch vụ Ngân hàng điện tử — Khách hàng cá
+    nhân", áp dụng từ 20/04/2026, Điều 2.22, 2.25, Mục B.1.4, Mục C.1(a)

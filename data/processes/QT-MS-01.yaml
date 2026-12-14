@@ -1,0 +1,40 @@
+process_id: QT-MS-01
+title: Mua sắm thiết bị công nghệ thông tin
+departments:
+  - Phòng Mua sắm tập trung
+  - Khối Công nghệ thông tin
+purpose: >-
+  Quy định trình tự mua sắm máy chủ, thiết bị mạng và thiết bị tin học phục vụ hoạt động nội bộ
+  của đơn vị.
+scope: Áp dụng cho các gói mua sắm thiết bị công nghệ thông tin từ 100 triệu đồng trở lên.
+legal_basis: []
+
+steps:
+  - step_id: Bước 1
+    text: >-
+      Đơn vị sử dụng lập đề xuất mua sắm nêu chủng loại, số lượng, cấu hình yêu cầu và dự toán
+      kinh phí.
+  - step_id: Bước 2
+    text: >-
+      Phòng Mua sắm tập trung thẩm định đề xuất, tổng hợp vào kế hoạch mua sắm và trình cấp có
+      thẩm quyền phê duyệt.
+  - step_id: Bước 3
+    text: >-
+      Tổ chức lấy báo giá từ tối thiểu ba nhà cung cấp hoặc tổ chức đấu thầu theo quy định nội bộ
+      về mua sắm.
+  - step_id: Bước 4
+    text: >-
+      Ký hợp đồng mua bán, tiếp nhận, nghiệm thu thiết bị và lập biên bản bàn giao cho đơn vị
+      sử dụng.
+  - step_id: Bước 5
+    text: >-
+      Ghi tăng tài sản cố định, dán mã quản lý tài sản và cập nhật vào sổ theo dõi tài sản của
+      đơn vị.
+
+is_simulated: true
+sources:
+  - >-
+    APQC Process Classification Framework (PCF) — Banking PCF, phiên bản 7.2.2, nhóm quy trình
+    hỗ trợ về mua sắm hàng hóa, dịch vụ và quản lý tài sản: apqc.org/pcf-pdf-banking. Dùng làm
+    MẪU ÂM KHÓ: nhắc tới máy chủ, thiết bị mạng — đúng những danh từ xuất hiện ở TT 50/2024
+    Điều 4 và Điều 5 — nhưng không phải hoạt động cung ứng dịch vụ trực tuyến.

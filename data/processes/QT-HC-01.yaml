@@ -1,0 +1,38 @@
+process_id: QT-HC-01
+title: Thanh toán công tác phí trong nước
+departments:
+  - Phòng Tài chính kế toán
+  - Văn phòng
+purpose: >-
+  Quy định trình tự đề nghị, phê duyệt và thanh toán công tác phí cho cán bộ nhân viên đi công
+  tác trong nước.
+scope: Áp dụng cho toàn bộ cán bộ nhân viên được cử đi công tác trong nước.
+legal_basis: []
+
+steps:
+  - step_id: Bước 1
+    text: >-
+      Cán bộ nhân viên lập giấy đề nghị đi công tác nêu nội dung, địa điểm, thời gian và dự trù
+      chi phí, trình lãnh đạo đơn vị phê duyệt.
+  - step_id: Bước 2
+    text: >-
+      Văn phòng bố trí phương tiện đi lại và đặt chỗ lưu trú theo định mức công tác phí hiện
+      hành.
+  - step_id: Bước 3
+    text: >-
+      Trong thời hạn 07 ngày kể từ ngày kết thúc chuyến công tác, cán bộ nhân viên nộp bảng kê
+      thanh toán công tác phí kèm chứng từ gốc cho Phòng Tài chính kế toán.
+  - step_id: Bước 4
+    text: >-
+      Phòng Tài chính kế toán kiểm tra tính hợp lệ của chứng từ, đối chiếu với định mức và trình
+      duyệt chi.
+  - step_id: Bước 5
+    text: Chuyển tiền thanh toán công tác phí vào tài khoản lương của cán bộ nhân viên và lưu hồ sơ.
+
+is_simulated: true
+sources:
+  - >-
+    APQC Process Classification Framework (PCF) — Banking PCF, phiên bản 7.2.2, nhóm
+    "8.0 Manage Financial Resources" (xử lý chi phí hoàn trả cho nhân viên):
+    apqc.org/pcf-pdf-banking. Dùng làm MẪU ÂM: quy trình tài chính nội bộ, không liên quan tới
+    dịch vụ trực tuyến cung cấp cho khách hàng.

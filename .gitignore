@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.ipynb_checkpoints/
+
+data/external/*
+!data/external/.gitkeep
+experiments/runs/*
+!experiments/runs/.gitkeep
+
+# Kế hoạch làm việc cá nhân
+docs/plan/
