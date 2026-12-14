@@ -13,7 +13,7 @@ from dataclasses import dataclass
 from enum import StrEnum
 
 from regchange.config import Settings
-from regchange.llm.client import AnthropicClient, LLMClient, LLMResponse
+from regchange.llm.client import AnthropicClient, LLMClient, LLMResponse, OpenAIClient
 
 
 class Sensitivity(StrEnum):
@@ -35,6 +35,22 @@ class Usage:
         self.calls += 1
         self.input_tokens += response.input_tokens
         self.output_tokens += response.output_tokens
+
+
+def tao_client(
+    provider: str,
+    *,
+    model: str,
+    api_key: str | None = None,
+    base_url: str | None = None,
+    effort: str = "high",
+) -> LLMClient:
+    """Dựng client theo tên nhà cung cấp. Một điểm duy nhất biết tới tên các lớp cụ thể."""
+    if provider == "anthropic":
+        return AnthropicClient(model=model, api_key=api_key, base_url=base_url, effort=effort)
+    if provider == "openai":
+        return OpenAIClient(model=model, api_key=api_key, base_url=base_url, effort=effort)
+    raise ValueError(f"nhà cung cấp {provider!r} chưa hỗ trợ — chỉ có 'anthropic' và 'openai'")
 
 
 class LLMRouter:
@@ -79,15 +95,21 @@ class LLMRouter:
         def dung_kho(model: str, effort: str) -> dict[Sensitivity, LLMClient]:
             kho: dict[Sensitivity, LLMClient] = {}
             if settings.llm_api_key:
-                kho[Sensitivity.PUBLIC] = AnthropicClient(
-                    model=model, api_key=settings.llm_api_key, effort=effort
+                kho[Sensitivity.PUBLIC] = tao_client(
+                    settings.llm_provider,
+                    model=model,
+                    api_key=settings.llm_api_key,
+                    base_url=settings.llm_base_url or None,
+                    effort=effort,
                 )
             if settings.internal_base_url and settings.internal_model:
-                kho[Sensitivity.INTERNAL] = AnthropicClient(
+                # Mô hình tự triển khai nói giao diện OpenAI (vLLM, Ollama, LM Studio), nên
+                # luôn dùng OpenAIClient ở đây bất kể provider của dữ liệu công khai là gì.
+                kho[Sensitivity.INTERNAL] = OpenAIClient(
                     model=settings.internal_model,
                     base_url=settings.internal_base_url,
+                    api_key=settings.llm_api_key or "khong-can",
                     effort=effort,
-                    fallbacks=False,
                 )
             elif Sensitivity.PUBLIC in kho:
                 # Giai đoạn thử nghiệm: quy trình là dữ liệu mô phỏng nên dùng chung client công

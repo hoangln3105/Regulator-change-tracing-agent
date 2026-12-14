@@ -93,3 +93,70 @@ class AnthropicClient:
             input_tokens=response.usage.input_tokens,
             output_tokens=response.usage.output_tokens,
         )
+
+
+class OpenAIClient:
+    """Gọi OpenAI (hoặc bất kỳ endpoint tương thích OpenAI) qua Chat Completions.
+
+    Dùng Chat Completions chứ không dùng Responses API vì đây là giao diện mà các máy chủ tự
+    triển khai (vLLM, Ollama, LM Studio) đều nói được. Nhờ vậy cùng một lớp này phục vụ cả
+    OpenAI thương mại lẫn mô hình chạy nội bộ ở mục 8 đề xuất — chỉ khác `base_url`.
+
+    `reasoning` mặc định tắt: nhiều model OpenAI trả 400 khi nhận `reasoning_effort`, nên tham
+    số `effort` của giao diện chung bị bỏ qua cho tới khi được bật tường minh.
+    """
+
+    def __init__(
+        self,
+        model: str,
+        api_key: str | None = None,
+        base_url: str | None = None,
+        effort: str = "high",
+        reasoning: bool = False,
+    ) -> None:
+        from openai import OpenAI  # nhập chậm: gói chỉ cần khi thực sự gọi LLM
+
+        kwargs = {}
+        if api_key:
+            kwargs["api_key"] = api_key
+        if base_url:
+            kwargs["base_url"] = base_url
+        self._client = OpenAI(**kwargs)
+        self._model = model
+        self._effort = effort
+        self._reasoning = reasoning
+
+    def complete(
+        self,
+        prompt: str,
+        *,
+        system: str | None = None,
+        max_tokens: int = 16000,
+        effort: str | None = None,
+    ) -> LLMResponse:
+        messages: list[dict[str, str]] = []
+        if system:
+            messages.append({"role": "system", "content": system})
+        messages.append({"role": "user", "content": prompt})
+
+        request: dict = {
+            "model": self._model,
+            "messages": messages,
+            "max_completion_tokens": max_tokens,
+        }
+        if self._reasoning:
+            request["reasoning_effort"] = effort or self._effort
+
+        response = self._client.chat.completions.create(**request)
+        lua_chon = response.choices[0]
+
+        if getattr(lua_chon.message, "refusal", None):
+            raise LLMRefusal(f"mô hình từ chối trả lời ({lua_chon.message.refusal})")
+        if lua_chon.finish_reason == "content_filter":
+            raise LLMRefusal("bộ lọc nội dung chặn yêu cầu hoặc câu trả lời")
+
+        return LLMResponse(
+            text=lua_chon.message.content or "",
+            input_tokens=response.usage.prompt_tokens,
+            output_tokens=response.usage.completion_tokens,
+        )
